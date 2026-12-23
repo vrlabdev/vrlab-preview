@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Этой страницы в вариантах нет</title>
+<style>
+  body { margin: 0; font: 1.0625rem/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; background: #fff; color: #1c1b19; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem; display: grid; gap: 1rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  a { color: #8f2412; font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; }
+  :focus-visible { outline: 3px solid #1c1b19; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Этой страницы в вариантах оформления нет</h1>
+  <p id="what">На готовом сайте здесь будет отдельная страница.</p>
+  <p><a href="javascript:history.back()">Назад</a></p>
+  <p><a href="index.html">Оба варианта</a></p>
+</main>
+<script>
+  var p = new URLSearchParams(location.search).get('p');
+  var texts = {
+    policy: 'На готовом сайте здесь будет политика обработки персональных данных. Её текста нет ни на нынешнем сайте, ни в материалах для нового: его готовит клуб.',
+    games: 'На готовом сайте здесь будет каталог игр с отбором по жанрам и числу игроков. Его страницы собираются из data/games.json, в вариантах показана одна страница игры.'
+  };
+  if (texts[p]) document.getElementById('what').textContent = texts[p];
+</script>
+</body>
+</html>

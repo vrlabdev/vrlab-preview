@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141210">
+<title>Цены VR-клуба VRLAB.PLAY: сеансы, абонементы, сертификаты</title>
+<meta name="description" content="Час на одной VR-системе 1 500 ₽, 15 минут 400 ₽. Личные и групповые абонементы, подарочные сертификаты. Автосимулятор по тем же ценам.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="look-note">Вариант B «Табло». Свободное время в форме брони выдумано, заявка никуда не уходит. <a href="../index.html">Оба варианта</a></p>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><img src="../img/logo-white.png" alt="" width="26" height="32">VRLAB.PLAY</a>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <ul>
+        <li><a href="prices.html" aria-current="page"><span class="mono" aria-hidden="true">01</span>Цены</a></li>
+        <li><a href="index.html#games"><span class="mono" aria-hidden="true">02</span>Игры</a></li>
+        <li><a href="index.html#groups"><span class="mono" aria-hidden="true">03</span>Компании</a></li>
+        <li><a href="index.html#away"><span class="mono" aria-hidden="true">04</span>Выезд</a></li>
+        <li><a href="index.html#find"><span class="mono" aria-hidden="true">07</span>Контакты</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-amber btn-small btn-book" href="book.html">Бронь</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="index.html">← Главная</a></p>
+    <h1>Цены</h1>
+    <p class="lead">Одна система: шлем Quest 3 и игровой компьютер, на ней играет один человек. Цена в будни и выходные одна и та же. Автосимулятор стоит столько же.</p>
+  </div>
+
+  <!-- REAL CALL: the four boards below are drawn from GET {API}/api/public/prices (kind: time, pass, certificate).
+       Here they are typed in from crm/server/src/seed.ts as it stood on 23 Dec 2026. -->
+  <section class="price-block" aria-labelledby="t-time">
+    <h2 id="t-time">Игра по времени</h2>
+    <div class="board">
+      <div class="board-head"><span>Время</span><span>за систему</span></div>
+      <ul class="rows">
+        <li><span class="r-name">15 минут</span><span class="r-val">400 ₽</span></li>
+        <li><span class="r-name">30 минут</span><span class="r-val">800 ₽</span></li>
+        <li><span class="r-name">45 минут</span><span class="r-val">1 200 ₽</span></li>
+        <li><span class="r-name">1 час</span><span class="r-val">1 500 ₽</span></li>
+        <li><span class="r-name">1,5 часа</span><span class="r-val">2 200 ₽</span></li>
+        <li><span class="r-name">2 часа</span><span class="r-val">3 000 ₽</span></li>
+        <li><span class="r-name">3 часа</span><span class="r-val">4 400 ₽</span></li>
+      </ul>
+    </div>
+    <p class="define">2 часа считаем как два раза по часу, 3 часа как два раза по полтора. Платите только за сыгранное время, игры внутри можно менять сколько угодно.</p>
+  </section>
+
+  <section class="price-block" aria-labelledby="t-pass">
+    <h2 id="t-pass">Личные абонементы</h2>
+    <p class="define"><b>Абонемент</b>: часы, купленные заранее и дешевле. Тратите их за несколько визитов. Личный рассчитан на одну систему, то есть на одного игрока за раз.</p>
+    <div class="board">
+      <div class="board-head"><span>Абонемент</span><span>цена</span></div>
+      <ul class="rows">
+        <li><span class="r-name">5 часов</span><span class="r-val">6 800 ₽</span><span class="r-sub">1 360 ₽ за час</span></li>
+        <li><span class="r-name">10 часов</span><span class="r-val">11 800 ₽</span><span class="r-sub">1 180 ₽ за час</span></li>
+        <li><span class="r-name">20 часов</span><span class="r-val">20 000 ₽</span><span class="r-sub">1 000 ₽ за час</span></li>
+        <li><span class="r-name">«HL:ALYX», 5 часов</span><span class="r-val">3 800 ₽</span><span class="r-sub">для Half-Life: Alyx</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="price-block" aria-labelledby="t-group">
+    <h2 id="t-group">Групповые абонементы</h2>
+    <p class="define"><b>Групповой абонемент</b>: общие часы на компанию. Играть по нему можно сразу на нескольких системах. Час на каждой системе списывается отдельно, так что восемь человек за час тратят 8 часов.</p>
+    <div class="board">
+      <div class="board-head"><span>Абонемент</span><span>цена</span></div>
+      <ul class="rows">
+        <li><span class="r-name">«2+2»</span><span class="r-val">4 800 ₽</span><span class="r-sub">2 системы по 2 часа</span></li>
+        <li><span class="r-name">8 часов</span><span class="r-val">10 400 ₽</span><span class="r-sub">до 8 систем сразу, 1 300 ₽ за час</span></li>
+        <li><span class="r-name">12 часов</span><span class="r-val">15 000 ₽</span><span class="r-sub">до 8 систем сразу, 1 250 ₽ за час</span></li>
+        <li><span class="r-name">16 часов</span><span class="r-val">19 700 ₽</span><span class="r-sub">до 8 систем сразу, 1 231 ₽ за час</span></li>
+        <li><span class="r-name">24 часа</span><span class="r-val">27 000 ₽</span><span class="r-sub">до 8 систем сразу, 1 125 ₽ за час</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="price-block" aria-labelledby="t-cert">
+    <h2 id="t-cert">Подарочные сертификаты</h2>
+    <p class="define"><b>Сертификат</b>: время в клубе в подарок. Стоит столько же, сколько само время.</p>
+    <div class="board">
+      <div class="board-head"><span>Сертификат</span><span>цена</span></div>
+      <ul class="rows">
+        <li><span class="r-name">60 минут</span><span class="r-val">1 500 ₽</span></li>
+        <li><span class="r-name">90 минут</span><span class="r-val">2 200 ₽</span></li>
+        <li><span class="r-name">120 минут</span><span class="r-val">3 000 ₽</span></li>
+      </ul>
+    </div>
+    <p class="define">Купить абонемент или сертификат можно в клубе. Вопросы по телефону <a class="mono" href="tel:+79502944441">+7 950 294-44-41</a>.</p>
+  </section>
+
+  <section class="price-block" aria-labelledby="t-away">
+    <h2 id="t-away">Выезд к вам</h2>
+    <p>Установки с лаборантом на 3 часа: от 22&nbsp;500&nbsp;₽ за одну до 90&nbsp;000&nbsp;₽ за четыре. <a href="index.html#away">Подробнее о выезде</a></p>
+    <div class="btns" style="max-width:30rem; padding:1rem 0 2rem"><a class="btn btn-amber" href="book.html">Выбрать время</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© ООО «Лаборатория Виртуальной Реальности Дальний Восток»</p>
+    <p class="foot-links"><a href="../stub.html?p=policy">Политика обработки персональных данных</a> <a href="https://www.vrlab.dev">Студия VRLAB.DEV</a></p>
+  </div>
+</footer>
+<div class="phone-bar">
+  <a class="btn btn-ghost" href="tel:+79502944441">Позвонить</a>
+  <a class="btn btn-amber" href="book.html">Забронировать</a>
+</div>
+<script src="../js/site.js"></script>
+</body>
+</html>

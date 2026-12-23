@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141210">
+<title>Забронировать время в VR-клубе VRLAB.PLAY</title>
+<meta name="description" content="Выберите день, число игроков, длительность и свободное время. Светланская, 127а, Владивосток.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="look-note">Вариант B «Табло». Свободное время в форме брони выдумано, заявка никуда не уходит. <a href="../index.html">Оба варианта</a></p>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><img src="../img/logo-white.png" alt="" width="26" height="32">VRLAB.PLAY</a>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <ul>
+        <li><a href="prices.html"><span class="mono" aria-hidden="true">01</span>Цены</a></li>
+        <li><a href="index.html#games"><span class="mono" aria-hidden="true">02</span>Игры</a></li>
+        <li><a href="index.html#groups"><span class="mono" aria-hidden="true">03</span>Компании</a></li>
+        <li><a href="index.html#away"><span class="mono" aria-hidden="true">04</span>Выезд</a></li>
+        <li><a href="index.html#find"><span class="mono" aria-hidden="true">07</span>Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="index.html">← Главная</a></p>
+    <h1>Бронь</h1>
+    <p class="status" data-open-now hidden></p>
+    <p class="lead">Светланская, 127а. Пн–чт 11:00–22:00, пт–вс 11:00–23:00.</p>
+  </div>
+  <div class="book-grid">
+    <form class="form" id="book" novalidate>
+      <fieldset class="step">
+        <legend><span class="num">01</span>Что бронируем</legend>
+        <div class="radio-row">
+          <label class="chip" for="unit-vr"><input type="radio" name="unit" id="unit-vr" value="vr" checked><span class="chip-in"><b>VR-шлемы</b><small>до 8 человек</small></span></label>
+          <label class="chip" for="unit-sim"><input type="radio" name="unit" id="unit-sim" value="sim"><span class="chip-in"><b>Автосимулятор</b><small>1 человек</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num">02</span>День</legend>
+        <div class="chips" id="dates"></div>
+      </fieldset>
+
+      <fieldset class="step" id="players-row">
+        <legend><span class="num">03</span>Сколько человек играет сразу</legend>
+        <div class="stepper">
+          <button type="button" id="pl-minus" aria-label="Меньше игроков">−</button>
+          <input type="number" id="players" inputmode="numeric" min="1" max="8" value="2" aria-label="Игроков" aria-describedby="players-help">
+          <button type="button" id="pl-plus" aria-label="Больше игроков">+</button>
+        </div>
+        <p class="muted" id="players-help">Каждому игроку нужна своя система, их восемь. Если вас больше, играйте по очереди или позвоните нам.</p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num">04</span>Сколько времени</legend>
+        <div class="chips wide" id="lengths"></div>
+        <p class="muted">Цена за одну систему.</p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num">05</span>Во сколько начать</legend>
+        <p class="muted" id="slots-note" aria-live="polite"></p>
+        <div class="chips" id="slots"></div>
+        <p class="err" id="time-err" hidden></p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num">06</span>Ваши данные</legend>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" autocomplete="given-name" aria-describedby="name-err" required>
+          <p class="err" id="name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" aria-describedby="phone-help phone-err" required>
+          <p class="muted" id="phone-help">Перезвоним или напишем на этот номер, чтобы подтвердить бронь.</p>
+          <p class="err" id="phone-err" hidden></p>
+        </div>
+        <label class="check" for="consent">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="consent-err" required>
+          <span>Даю согласие на обработку моих персональных данных по <a href="../stub.html?p=policy">политике клуба</a></span>
+        </label>
+        <p class="err" id="consent-err" hidden></p>
+      </fieldset>
+
+      <p class="total" id="total" aria-live="polite"></p>
+      <button class="btn btn-amber" type="submit">Отправить заявку</button>
+      <p class="muted">Оплата в клубе, только за сыгранное время.</p>
+    </form>
+
+    <section class="done" id="done" hidden aria-labelledby="done-title">
+      <h2 id="done-title" tabindex="-1">Заявка отправлена</h2>
+      <p>Администратор перезвонит или напишет, чтобы подтвердить время. Если планы поменяются, позвоните: <a href="tel:+79502944441">+7 950 294-44-41</a>.</p>
+      <dl id="done-list"></dl>
+      <p class="muted">Приходите за 10–15 минут до начала.</p>
+      <button class="btn btn-ghost" type="button" id="again">Новая заявка</button>
+    </section>
+
+    <aside class="side" aria-label="Подсказки">
+      <div class="board">
+        <div class="board-head"><span>Удобнее по телефону?</span></div>
+        <div style="padding:1rem; display:grid; gap:.6rem">
+          <a class="big-phone" href="tel:+79502944441">+7 950 294-44-41</a>
+          <p class="muted">Звонок, Telegram или WhatsApp.</p>
+          <p class="muted">Если есть абонемент или сертификат, скажите об этом администратору.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© ООО «Лаборатория Виртуальной Реальности Дальний Восток»</p>
+    <p class="foot-links"><a href="../stub.html?p=policy">Политика обработки персональных данных</a> <a href="https://www.vrlab.dev">Студия VRLAB.DEV</a></p>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+<script src="../js/book.js"></script>
+</body>
+</html>
