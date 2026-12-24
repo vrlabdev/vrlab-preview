@@ -224,3 +224,215 @@ p { margin: 0; }
 [hidden] { display: none !important; }
 a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 420px) { .hero-photo { aspect-ratio: 2 / 1; } .hero { padding-top: .75rem; } }
+
+/* ---- motion layer (24 Dec 2026) ----
+   What hides before it appears sits under html.js and prefers-reduced-motion: no-preference,
+   so the page is whole without scripts and still for those who ask for less motion.
+   Only transform, opacity and clip-path run in loops. */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --pop: cubic-bezier(.34, 1.56, .64, 1); --green: #1f8f4e; }
+picture { display: contents; }
+picture > source { display: none; } /* else an empty source becomes a grid item of the parent */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* header */
+.top { view-transition-name: top; transition: box-shadow .3s; }
+.top.is-scrolled { box-shadow: 0 6px 24px rgba(27, 26, 23, .1); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+.nav a { transition: background-color .2s, scale .2s var(--pop); }
+.nav a:hover { scale: 1.06; }
+.phone-bar { view-transition-name: phone-bar; }
+
+/* buttons you want to press */
+.btn { position: relative; transition: translate .15s var(--ease), box-shadow .15s var(--ease), background-color .2s, color .2s, border-color .2s; }
+.btn-red { box-shadow: 0 4px 0 var(--red-dark); overflow: hidden; }
+.btn-line { box-shadow: 0 4px 0 var(--ink); background: var(--paper); }
+.panel-yellow .btn-line { background: var(--yellow); }
+.panel-ink .btn-line { box-shadow: 0 4px 0 #fff; background: var(--ink); }
+.btn:hover { translate: 0 -2px; }
+.btn-red:hover { box-shadow: 0 6px 0 var(--ink); }
+.btn-line:hover { box-shadow: 0 6px 0 var(--red); }
+.btn:active { translate: 0 4px; box-shadow: 0 0 0 transparent; }
+.btn-red::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: translateX(-130%) skewX(-18deg); }
+.more { text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) 0 78% / 100% .5em no-repeat; transition: background-size .3s var(--ease), background-position .3s; padding: 0 .15em; }
+.more:hover { background-size: 100% 1.3em; color: var(--ink); }
+.more::after { content: "\2192"; margin-left: .4em; transition: translate .3s var(--ease); }
+.more:hover::after { translate: .3em 0; }
+
+/* headings: a marker stroke runs under the words */
+.hl { background: linear-gradient(var(--yellow), var(--yellow)) 0 88% / 100% .42em no-repeat; padding: 0 .12em; margin: 0 -.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.panel-yellow .hl { background-image: linear-gradient(#fff, #fff); }
+.panel-ink .hl { background-image: linear-gradient(var(--red), var(--red)); }
+.rise .wd { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .04em .1em; margin: -.12em -.04em -.1em; }
+.rise .wd > span { display: inline-block; }
+
+/* hero */
+.open-now { display: inline-flex; align-items: center; gap: .5rem; justify-self: start; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .85rem .3rem .7rem; font-weight: 700; font-size: .95rem; }
+.open-now::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--green); flex: none; }
+.open-now.is-closed::before { background: var(--muted); }
+.hero-photo { overflow: visible; background: none; }
+.hero-pic { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: #ddd; rotate: 1.2deg; box-shadow: 10px 12px 0 var(--yellow); }
+.hero-photo .tag { z-index: 2; left: -.4rem; bottom: 1.1rem; rotate: -3deg; box-shadow: 3px 3px 0 var(--ink); }
+.sticker { position: absolute; z-index: 2; right: -.6rem; top: -1.1rem; width: clamp(5.5rem, 22vw, 8.5rem); aspect-ratio: 1; }
+.sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sticker text { font: 800 12.6px var(--sans); letter-spacing: .06em; fill: #fff; text-transform: uppercase; }
+.sticker .s-mid { font: 800 30px var(--sans); letter-spacing: 0; fill: var(--yellow); }
+.facts li { transition: translate .25s var(--pop), rotate .25s var(--pop); }
+.facts li:hover { translate: 0 -3px; rotate: -1deg; }
+.facts b, .t-price { font-variant-numeric: tabular-nums; }
+
+/* tape that runs under the hero */
+.tape { overflow: hidden; background: var(--yellow); border-block: 2px solid var(--ink); rotate: -1.2deg; margin: .5rem -1rem 0; padding: .55rem 0; }
+.tape-track { display: flex; width: max-content; }
+.tape span { flex: none; display: flex; align-items: center; white-space: nowrap; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1rem, 2.6vw, 1.4rem); }
+.tape i { font-style: normal; color: var(--red); margin: 0 clamp(.8rem, 2vw, 1.6rem); }
+
+/* tickets */
+.ticket { transition: translate .25s var(--pop), box-shadow .25s var(--ease); }
+.ticket .stub { transform-origin: 0 0; transition: transform .35s var(--pop), background-color .2s; }
+a.ticket { color: var(--ink); text-decoration: none; }
+.tickets li > a.ticket { height: 100%; }
+@media (hover: hover) {
+  .ticket:hover { translate: 0 -3px; box-shadow: 0 10px 0 -4px var(--yellow), 0 12px 24px rgba(27, 26, 23, .08); }
+  .ticket:hover .stub { transform: rotate(5deg) translate(4px, 3px); background: var(--yellow); border-radius: 0 var(--r) var(--r) 0; }
+}
+.ticket:active .stub { transform: rotate(5deg) translate(4px, 3px); background: var(--yellow); }
+
+/* games */
+.games { perspective: 1400px; }
+.game { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, box-shadow .25s; }
+.game picture + .game-body, .game .game-body { position: relative; background: var(--card); }
+.game > img, .game > picture > img { transition: scale .7s var(--ease); }
+.game:hover { box-shadow: 8px 10px 0 var(--yellow); z-index: 1; }
+.game:hover img { scale: 1.07; }
+.game .badge { transition: rotate .3s var(--pop), scale .3s var(--pop); transform-origin: 0 50%; }
+.game:hover .badge { rotate: -4deg; scale: 1.08; }
+.game-pic { display: block; overflow: hidden; }
+
+/* panels and pictures */
+.split img, .split picture img { transition: rotate .4s var(--pop), scale .4s var(--pop); }
+.panel-yellow.split img { rotate: 2deg; border: 6px solid #fff; box-shadow: 6px 8px 0 var(--ink); }
+.panel-yellow.split img:hover { rotate: 0deg; scale: 1.02; }
+.panel { position: relative; }
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.ranks li { transition: background-color .3s, color .3s, border-color .3s; }
+.ranks li:last-child { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 700; }
+.map { position: relative; display: block; }
+.map::before, .map::after { content: ""; position: absolute; left: 48.3%; top: 55.7%; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 50%; background: var(--red); opacity: 0; pointer-events: none; }
+.map img { transition: scale .8s var(--ease); }
+.map:hover img { scale: 1.05; }
+.faq li { transition: translate .25s var(--ease); }
+.faq li:hover { translate: .4rem 0; }
+.contact-list a { transition: translate .25s var(--ease); }
+.contact-list a:hover { translate: .3rem 0; }
+
+/* booking form */
+.chip-in { transition: scale .2s var(--pop), background-color .15s, color .15s, border-color .15s; }
+.chip input:checked + .chip-in { scale: 1.04; }
+.chip:active .chip-in { scale: .95; }
+.stepper button { transition: scale .15s var(--pop), background-color .15s; }
+.stepper button:active { scale: .88; background: var(--yellow); }
+.step { transition: border-color .2s, box-shadow .2s; }
+.step:focus-within { border-color: var(--ink); box-shadow: 5px 6px 0 var(--yellow); }
+.done { position: relative; }
+
+/* page to page */
+@view-transition { navigation: auto; }
+.g-hero img { view-transition-name: game; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* page to page: the old page leaves to the left like a torn-off ticket, the new one comes from the right */
+  ::view-transition-old(root) { animation: vt-out .25s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .45s var(--ease) both; }
+  ::view-transition-group(game) { animation-duration: .5s; animation-timing-function: var(--ease); }
+  @keyframes vt-out { to { opacity: 0; transform: translateX(-4%) rotate(-.6deg); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateX(5%) rotate(.6deg); } }
+
+  /* hero plays on load without any script */
+  .rise .wd > span { animation: rise .8s var(--ease) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
+  @keyframes rise { from { transform: translateY(115%) rotate(6deg); } }
+  .hero .kicker, .hero .open-now { animation: fade-up .6s var(--ease) both; }
+  .hero .lead { animation: fade-up .7s var(--ease) .5s both; }
+  .hero .facts li { animation: pop-in .6s var(--pop) both; animation-delay: calc(.65s + var(--n, 0) * 110ms); }
+  .hero .facts li:nth-child(2) { --n: 1; }
+  .hero .cta-row { animation: fade-up .7s var(--ease) .85s both; }
+  .hero .hero-text > .muted { animation: fade-up .7s var(--ease) 1s both; }
+  .page-head .lead, .page-head .crumbs { animation: fade-up .7s var(--ease) .3s both; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.7) rotate(-4deg); } }
+  .hero-pic { animation: photo-in 1s var(--pop) .1s both; }
+  @keyframes photo-in { from { transform: translateX(14%) rotate(9deg) scale(.92); } }
+  .hero-photo .tag { animation: stamp .5s var(--pop) 1.05s both; }
+  @keyframes stamp { from { opacity: 0; transform: scale(2.6) rotate(14deg); } }
+  .sticker { animation: stamp .6s var(--pop) 1.3s both; }
+  .sticker svg { animation: spin 22s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .open-now:not(.is-closed)::before { animation: live 1.6s ease-in-out infinite; }
+  @keyframes live { 50% { transform: scale(1.5); opacity: .55; } }
+  .hero .btn-red::after, .phone-bar .btn-red::after { animation: sheen 4.5s ease-in-out 2s infinite; }
+  @keyframes sheen { 0% { transform: translateX(-130%) skewX(-18deg); } 22%, 100% { transform: translateX(330%) skewX(-18deg); } }
+  .btn-red:hover::after { animation: sheen-once .7s ease-out both; }
+  @keyframes sheen-once { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
+
+  .tape-track { animation: tape 38s linear infinite; }
+  @keyframes tape { to { transform: translateX(-50%); } }
+  .is-off .tape-track, .is-off .sticker svg { animation-play-state: paused; }
+
+  /* waits for the scroll: the script adds .in */
+  html.js :is(.sec-head, .note, .sec .more, .panel, .split > .prose, .find > .prose, .price-sec > h2, .define, .g-facts > div, .aside > *, .step, .g-cols .prose > h2, .g-cols .prose > p) { opacity: 0; translate: 0 30px; transition: opacity .7s var(--ease) var(--d, 0s), translate .7s var(--ease) var(--d, 0s); }
+  html.js .panel { rotate: -1.6deg; scale: .97; transition: opacity .7s var(--ease), translate .8s var(--pop), rotate .8s var(--pop), scale .8s var(--pop); }
+  html.js .step { transition: opacity .7s var(--ease) var(--d, 0s), translate .7s var(--ease) var(--d, 0s), border-color .2s, box-shadow .2s; }
+  html.js .hl { background-size: 0% .42em; transition: background-size .9s var(--ease) .25s; }
+  html.js .in .hl, html.js .in.hl, html.js .page-head .hl, html.js .done:not([hidden]) .hl { background-size: 100% .42em; }
+  /* tickets come out of the printer one after another */
+  html.js .tickets > li { opacity: 0; translate: -3rem 0; transition: opacity .5s var(--ease) calc(var(--i, 0) * 90ms), translate .7s var(--pop) calc(var(--i, 0) * 90ms), box-shadow .25s; }
+  html.js .tickets.in > li { opacity: 1; translate: 0 0; }
+  html.js .tickets.fin > li { transition: translate .25s var(--pop), box-shadow .25s var(--ease); }
+  /* game cards are dealt face up */
+  html.js .game { opacity: 0; transform: perspective(900px) rotateY(-75deg) translateX(-2rem); transform-origin: 0 50%; transition: opacity .5s ease calc(var(--i, 0) * 110ms), transform .9s var(--pop) calc(var(--i, 0) * 110ms), box-shadow .25s; }
+  html.js .games.in > .game { opacity: 1; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  html.js .games.fin > .game { transform-origin: 50% 50%; transition: transform .2s ease-out, box-shadow .25s; }
+  html.js .gallery > li { opacity: 0; transform: perspective(700px) rotateX(-70deg); transform-origin: 50% 0; transition: opacity .5s ease calc(var(--i, 0) * 100ms), transform .8s var(--pop) calc(var(--i, 0) * 100ms); }
+  html.js .gallery.in > li { opacity: 1; transform: none; }
+  html.js .split > :is(img, picture) , html.js .split > picture > img { opacity: 0; translate: -3rem 0; rotate: -4deg; transition: opacity .7s var(--ease), translate .9s var(--pop), rotate .9s var(--pop); }
+  html.js .split.in > :is(img, picture), html.js .split.in > picture > img { opacity: 1; translate: 0 0; rotate: 0deg; }
+  html.js .panel-yellow.split.in > picture > img { rotate: 2deg; }
+  html.js :is(.faq > li, .contact-list > li) { opacity: 0; translate: 1.5rem 0; transition: opacity .5s var(--ease) calc(var(--i, 0) * 80ms), translate .5s var(--ease) calc(var(--i, 0) * 80ms); }
+  html.js :is(.faq, .contact-list).in > li { opacity: 1; translate: 0 0; }
+  html.js .map img { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s var(--ease), scale .8s var(--ease); }
+  html.js .map.in img { clip-path: inset(0); }
+  .map.in::before { opacity: 1; animation: pin-drop .6s var(--pop) 1s both; }
+  .map.in::after { animation: pin-ring 1.8s ease-out 1.6s infinite; }
+  @keyframes pin-drop { from { opacity: 0; transform: translateY(-2.5rem); } }
+  @keyframes pin-ring { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(4.5); } }
+
+  html.js :is(.sec-head, .note, .sec .more, .panel, .split > .prose, .find > .prose, .price-sec > h2, .define, .g-facts > div, .aside > *, .step, .g-cols .prose > h2, .g-cols .prose > p).in { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+
+  /* ranks light up one by one, the last stays lit */
+  html.js .ranks li:last-child { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .3); }
+  html.js .in .ranks li { animation: rank .7s var(--ease) both; animation-delay: calc(.5s + var(--i, 0) * 170ms); }
+  html.js .in .ranks li:last-child { animation-name: rank-top; animation-fill-mode: both; }
+  @keyframes rank { 40% { background: var(--yellow); color: var(--ink); border-color: var(--yellow); transform: scale(1.12); } }
+  @keyframes rank-top { 40% { transform: scale(1.25) rotate(-3deg); } 100% { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 700; transform: none; } }
+
+  /* booking: small answers to every touch */
+  .bump { animation: bump .45s var(--pop); }
+  @keyframes bump { 35% { transform: scale(1.12); } }
+  .done:not([hidden]) { animation: done-in .7s var(--pop) both; }
+  @keyframes done-in { from { opacity: 0; transform: scale(.8) rotate(-3deg); } }
+
+  @supports (animation-timeline: scroll()) {
+    .top::after { animation: progress linear both; animation-timeline: scroll(root); }
+    @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+  @media (max-width: 899px) {
+    html.js .phone-bar { translate: 0 110%; transition: translate .45s var(--pop); }
+    html.js .phone-bar.is-up { translate: 0 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .top::after { display: none; }
+  .btn, .ticket, .game, .facts li { translate: none; transition: none; }
+  .game { transform: none; }
+}

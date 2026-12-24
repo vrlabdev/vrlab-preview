@@ -340,4 +340,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vrlab.dev/en/steam/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vrlab.dev/steam/"/>
   </url>
+  <url><loc>https://vrlab.dev/games/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vrlab.dev/games/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrlab.dev/en/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrlab.dev/games/"/>
+  </url>
+  <url><loc>https://vrlab.dev/en/games/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vrlab.dev/games/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrlab.dev/en/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrlab.dev/games/"/>
+  </url>
 </urlset>

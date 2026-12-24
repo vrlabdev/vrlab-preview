@@ -7,6 +7,7 @@
 <title>Забронировать время в VR-клубе VRLAB.PLAY</title>
 <meta name="description" content="Выберите день, число игроков, длительность и свободное время. Светланская, 127а, Владивосток.">
 <link rel="stylesheet" href="style.css">
+<script>(function(d){var r=d.documentElement;r.className='js';setTimeout(function(){if(!window.__motion)r.className=''},3000);addEventListener('pagereveal',function(e){[].forEach.call(d.querySelectorAll('img[style*=view-transition]'),function(x){x.style.viewTransitionName=''});if(!e.viewTransition||d.querySelector('.g-hero'))return;try{var n=window.navigation,f=n&&n.activation&&n.activation.from;if(f&&/game\.html$/.test(new URL(f.url).pathname)){var a=d.querySelector('.game a[href$="game.html"]'),g=a&&a.closest('.game'),i=g&&g.querySelector('img');if(i){i.style.viewTransitionName='game';g.parentNode.classList.add('in','fin')}}}catch(x){}})})(document);</script>
 </head>
 <body>
 <p class="look-note">Вариант A «Билет». Свободное время в форме брони выдумано, заявка никуда не уходит. <a href="../index.html">Оба варианта</a></p>
@@ -30,7 +31,7 @@
 <main class="wrap">
   <div class="page-head">
     <p class="crumbs"><a href="index.html">Главная</a></p>
-    <h1>Бронь</h1>
+    <h1 class="rise"><span class="wd"><span style="--i:0">Бронь</span></span></h1>
     <p class="lead">Светланская, 127а. Пн–чт 11:00–22:00, пт–вс 11:00–23:00.</p>
   </div>
 
@@ -98,7 +99,7 @@
     </form>
 
     <section class="done" id="done" hidden aria-labelledby="done-title">
-      <h2 id="done-title" tabindex="-1">Заявка отправлена</h2>
+      <h2 id="done-title" tabindex="-1"><span class="hl">Заявка отправлена</span></h2>
       <p>Администратор перезвонит или напишет, чтобы подтвердить время. Если планы поменяются, позвоните: <a href="tel:+79502944441">+7 950 294-44-41</a>.</p>
       <dl id="done-list"></dl>
       <p class="muted">Приходите за 10–15 минут до начала.</p>
@@ -107,7 +108,7 @@
 
     <aside class="aside" aria-label="Подсказки">
       <div class="panel panel-yellow">
-        <h2 style="font-size:1.4rem">Удобнее по телефону?</h2>
+        <h2 style="font-size:1.4rem"><span class="hl">Удобнее по телефону?</span></h2>
         <p>Звоните или пишите в Telegram и WhatsApp: <a href="tel:+79502944441"><b>+7 950 294-44-41</b></a></p>
         <p>Если есть абонемент или сертификат, скажите об этом администратору.</p>
       </div>
@@ -122,6 +123,7 @@
   </div>
 </footer>
 <script src="../js/site.js"></script>
+<script src="../js/fx.js" defer></script>
 <script src="../js/book.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 <title>Цены VR-клуба VRLAB.PLAY: сеансы, абонементы, сертификаты</title>
 <meta name="description" content="Час на одной VR-системе 1 500 ₽, 15 минут 400 ₽. Личные и групповые абонементы, подарочные сертификаты. Автосимулятор по тем же ценам.">
 <link rel="stylesheet" href="style.css">
+<script>(function(d){var r=d.documentElement;r.className='js';setTimeout(function(){if(!window.__motion)r.className=''},3000);addEventListener('pagereveal',function(e){[].forEach.call(d.querySelectorAll('img[style*=view-transition]'),function(x){x.style.viewTransitionName=''});if(!e.viewTransition||d.querySelector('.g-hero'))return;try{var n=window.navigation,f=n&&n.activation&&n.activation.from;if(f&&/game\.html$/.test(new URL(f.url).pathname)){var a=d.querySelector('.game a[href$="game.html"]'),g=a&&a.closest('.game'),i=g&&g.querySelector('img');if(i){i.style.viewTransitionName='game';g.parentNode.classList.add('in','fin')}}}catch(x){}})})(document);</script>
 </head>
 <body>
 <p class="look-note">Вариант A «Билет». Свободное время в форме брони выдумано, заявка никуда не уходит. <a href="../index.html">Оба варианта</a></p>
@@ -31,14 +32,14 @@
 <main class="wrap">
   <div class="page-head">
     <p class="crumbs"><a href="index.html">Главная</a></p>
-    <h1>Цены</h1>
+    <h1 class="rise"><span class="wd"><span style="--i:0">Цены</span></span></h1>
     <p class="lead">Одна система: шлем Quest 3 и игровой компьютер, на ней играет один человек. Цена в будни и выходные одна и та же. Автосимулятор стоит столько же.</p>
   </div>
 
   <!-- REAL CALL: the four lists below are drawn from GET {API}/api/public/prices (kind: time, pass, certificate).
        Here they are typed in from crm/server/src/seed.ts as it stood on 23 Dec 2026. -->
   <section class="price-sec" aria-labelledby="t-time">
-    <h2 id="t-time">Игра по времени</h2>
+    <h2 id="t-time"><span class="hl">Игра по времени</span></h2>
     <ul class="tickets cols">
       <li class="ticket"><span class="t-name">15 минут</span><span class="stub t-price">400&nbsp;₽</span></li>
       <li class="ticket"><span class="t-name">30 минут</span><span class="stub t-price">800&nbsp;₽</span></li>
@@ -50,7 +51,7 @@
   </section>
 
   <section class="price-sec" aria-labelledby="t-pass">
-    <h2 id="t-pass">Личные абонементы</h2>
+    <h2 id="t-pass"><span class="hl">Личные абонементы</span></h2>
     <p class="define">Абонемент: часы, купленные заранее и дешевле. Тратите их за несколько визитов. Личный абонемент рассчитан на одну систему, то есть на одного игрока за раз.</p>
     <ul class="tickets cols">
       <li class="ticket"><span><span class="t-name">5 часов</span><span class="t-sub">1&nbsp;360&nbsp;₽ за час</span></span><span class="stub t-price">6&nbsp;800&nbsp;₽</span></li>
@@ -61,7 +62,7 @@
   </section>
 
   <section class="price-sec" aria-labelledby="t-group">
-    <h2 id="t-group">Групповые абонементы</h2>
+    <h2 id="t-group"><span class="hl">Групповые абонементы</span></h2>
     <p class="define">Групповой абонемент: общие часы на компанию. Играть по нему можно сразу на нескольких системах. Час на каждой системе списывается отдельно, так что восемь человек за час тратят 8 часов.</p>
     <ul class="tickets cols">
       <li class="ticket"><span><span class="t-name">«2+2»</span><span class="t-sub">2 системы по 2 часа</span></span><span class="stub t-price">4&nbsp;800&nbsp;₽</span></li>
@@ -73,7 +74,7 @@
   </section>
 
   <section class="price-sec" aria-labelledby="t-cert">
-    <h2 id="t-cert">Подарочные сертификаты</h2>
+    <h2 id="t-cert"><span class="hl">Подарочные сертификаты</span></h2>
     <p class="define">Сертификат: время в клубе в подарок. Стоит столько же, сколько само время.</p>
     <ul class="tickets cols">
       <li class="ticket"><span class="t-name">60 минут</span><span class="stub t-price">1&nbsp;500&nbsp;₽</span></li>
@@ -84,7 +85,7 @@
   </section>
 
   <section class="price-sec" aria-labelledby="t-away">
-    <h2 id="t-away">Выезд к вам</h2>
+    <h2 id="t-away"><span class="hl">Выезд к вам</span></h2>
     <p>Установки с лаборантом на 3 часа: от 22&nbsp;500&nbsp;₽ за одну до 90&nbsp;000&nbsp;₽ за четыре. <a href="index.html#away">Подробнее о выезде</a></p>
   </section>
 
@@ -104,5 +105,6 @@
   <a class="btn btn-red" href="book.html">Забронировать</a>
 </div>
 <script src="../js/site.js"></script>
+<script src="../js/fx.js" defer></script>
 </body>
 </html>

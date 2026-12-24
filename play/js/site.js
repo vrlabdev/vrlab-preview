@@ -31,6 +31,7 @@
     if (h >= today[0] && h < today[1]) text = 'Сейчас открыто, до ' + today[1] + ':00';
     else if (h < today[0]) text = 'Сейчас закрыто, откроемся в ' + today[0] + ':00';
     else text = 'Сейчас закрыто, завтра откроемся в ' + HOURS[(day + 1) % 7][0] + ':00';
-    spots.forEach(function (el) { el.textContent = text; el.hidden = false; });
+    var closed = text.indexOf('закрыто') > 0;
+    spots.forEach(function (el) { el.textContent = text; el.hidden = false; el.classList.toggle('is-closed', closed); });
   }
 })();
