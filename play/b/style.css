@@ -39,7 +39,7 @@ p { margin: 0; }
 .top { position: sticky; top: 0; z-index: 20; background: rgba(20, 18, 16, .97); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--text); text-decoration: none; font-family: var(--head); font-weight: 700; font-size: 1.2rem; letter-spacing: .06em; min-height: 44px; }
-.brand img { width: 26px; }
+.brand img { width: 9.75rem; height: auto; }
 .nav { margin-left: auto; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
 .nav a { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .8rem; color: var(--text); text-decoration: none; font-family: var(--head); text-transform: uppercase; font-size: 1.05rem; letter-spacing: .04em; }

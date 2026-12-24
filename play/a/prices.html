@@ -7,7 +7,7 @@
 <title>Цены VR-клуба VRLAB.PLAY: сеансы, абонементы, сертификаты</title>
 <meta name="description" content="Час на одной VR-системе 1 500 ₽, 15 минут 400 ₽. Личные и групповые абонементы, подарочные сертификаты. Автосимулятор по тем же ценам.">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="../img/logo-dark.png">
+<link rel="icon" type="image/svg+xml" href="../img/logo-play-mark.svg">
 <script>(function(d){var r=d.documentElement;r.className='js';setTimeout(function(){if(!window.__motion)r.className=''},3000);addEventListener('pagereveal',function(e){[].forEach.call(d.querySelectorAll('img[style*=view-transition]'),function(x){x.style.viewTransitionName=''});if(!e.viewTransition||d.querySelector('.g-hero'))return;try{var n=window.navigation,f=n&&n.activation&&n.activation.from;if(f&&/game\.html$/.test(new URL(f.url).pathname)){var a=d.querySelector('.game a[href$="game.html"]'),g=a&&a.closest('.game'),i=g&&g.querySelector('img');if(i){i.style.viewTransitionName='game';g.parentNode.classList.add('in','fin')}}}catch(x){}})})(document);</script>
 </head>
 <body>
@@ -15,7 +15,7 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html"><img src="../img/logo-dark.png" alt="" width="30" height="38">VRLAB.PLAY</a>
+    <a class="brand" href="index.html"><img src="../img/logo-play.svg" alt="VRLAB.PLAY" width="178" height="32"></a>
     <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="nav">Меню</button>
     <nav class="nav" id="nav" aria-label="Разделы">
       <ul>
@@ -48,6 +48,7 @@
       <li class="ticket"><span class="t-name">1 час</span><span class="stub t-price">1&nbsp;500&nbsp;₽</span></li>
       <li class="ticket"><span class="t-name">1,5 часа</span><span class="stub t-price">2&nbsp;200&nbsp;₽</span></li>
     </ul>
+    <div class="calc-box" data-calc="time" hidden></div>
     <p class="note">Дольше считаем из этих же строк: 2 часа как два раза по часу, 3&nbsp;000&nbsp;₽; 3 часа как два раза по полтора, 4&nbsp;400&nbsp;₽. Платите только за сыгранное время, игры внутри можно менять сколько угодно.</p>
   </section>
 
@@ -60,6 +61,7 @@
       <li class="ticket"><span><span class="t-name">20 часов</span><span class="t-sub">1&nbsp;000&nbsp;₽ за час</span></span><span class="stub t-price">20&nbsp;000&nbsp;₽</span></li>
       <li class="ticket"><span><span class="t-name">«HL:ALYX», 5 часов</span><span class="t-sub">для Half-Life: Alyx</span></span><span class="stub t-price">3&nbsp;800&nbsp;₽</span></li>
     </ul>
+    <div class="calc-box calc-ink" data-calc="pass" hidden></div>
   </section>
 
   <section class="price-sec" aria-labelledby="t-group">
@@ -72,6 +74,7 @@
       <li class="ticket"><span><span class="t-name">16 часов</span><span class="t-sub">до 8 систем сразу, 1&nbsp;231&nbsp;₽ за час</span></span><span class="stub t-price">19&nbsp;700&nbsp;₽</span></li>
       <li class="ticket"><span><span class="t-name">24 часа</span><span class="t-sub">до 8 систем сразу, 1&nbsp;125&nbsp;₽ за час</span></span><span class="stub t-price">27&nbsp;000&nbsp;₽</span></li>
     </ul>
+    <div class="calc-box" data-calc="party" hidden></div>
   </section>
 
   <section class="price-sec" aria-labelledby="t-cert">
@@ -88,6 +91,7 @@
   <section class="price-sec" aria-labelledby="t-away">
     <h2 id="t-away"><span class="hl">Выезд к вам</span></h2>
     <p>Установки с лаборантом на 3 часа: от 22&nbsp;500&nbsp;₽ за одну до 90&nbsp;000&nbsp;₽ за четыре. <a href="index.html#away">Подробнее о выезде</a></p>
+    <div class="calc-box calc-red" data-calc="away" hidden></div>
   </section>
 
   <div class="cta-row" style="padding:1rem 0 3rem; max-width:32rem">
@@ -98,7 +102,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© ООО «Лаборатория Виртуальной Реальности Дальний Восток»</p>
-    <p class="foot-links"><a href="../stub.html?p=policy">Политика обработки персональных данных</a> <a href="https://www.vrlab.dev">Студия VRLAB.DEV</a></p>
+    <p class="foot-links"><a href="../stub.html?p=policy">Политика обработки персональных данных</a> <a href="/vrlab-preview/dev/">Студия VRLAB.DEV</a></p>
   </div>
 </footer>
 <div class="phone-bar">
@@ -106,6 +110,7 @@
   <a class="btn btn-red" href="book.html">Забронировать</a>
 </div>
 <script src="../js/site.js"></script>
+<script src="../js/calc.js" defer></script>
 <script src="../js/fx.js" defer></script>
 </body>
 </html>
