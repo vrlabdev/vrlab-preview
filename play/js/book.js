@@ -83,7 +83,7 @@
   var state = {
     unit: params.get('unit') === 'sim' ? 'sim' : 'vr',
     day: 0,
-    minutes: 60,
+    minutes: LENGTHS.indexOf(parseInt(params.get('min'), 10)) >= 0 ? parseInt(params.get('min'), 10) : 60,
     players: Math.max(1, Math.min(VR_STATIONS, parseInt(params.get('players'), 10) || 2)),
     time: null,
   };

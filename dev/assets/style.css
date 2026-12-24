@@ -614,3 +614,135 @@ body { overflow-x: clip; }
   .btn { translate: none; }
   .g-in, .w-media img, .pf-card img, .n-list img { transition: none; }
 }
+
+/* ---- round two (25 Dec 2026) ----
+   The hero as a stack of floating project screens, accent words that glitch, numbered section heads,
+   drawn service icons, a badge that follows the cursor over pictures, the wordmark that closes the page.
+   Same rules as the motion layer: hidden states only under html.js and no-preference, loops only on
+   transform and opacity. */
+
+/* air: two soft lights behind everything */
+html { overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(62rem 40rem at 88% -8%, rgba(79, 198, 227, .11), transparent 62%), radial-gradient(46rem 34rem at -8% 62%, rgba(255, 179, 71, .05), transparent 62%); }
+
+/* hero */
+@media (min-width: 861px) { .hero { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); } }
+.hero h1 { font-size: clamp(1.9rem, 8.4vw, 3.2rem); line-height: 1; }
+@media (min-width: 861px) { .hero h1 { font-size: clamp(2.2rem, 4.5vw, 5.4rem); line-height: .98; } }
+.hero-glow { position: absolute; z-index: -1; inset: 0 calc(-1 * var(--pad)); overflow: hidden; pointer-events: none; }
+.hero-glow::before { content: ""; position: absolute; left: 0; top: 0; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 198, 227, .17), transparent 62%); transform: translate3d(calc(var(--mx, 72vw) + var(--pad)), var(--my, 16rem), 0); transition: transform .6s var(--ease); }
+.gl { font-style: normal; color: var(--accent); position: relative; display: inline-block; }
+
+/* the stack of screens */
+.reel { position: relative; align-self: stretch; height: 100%; min-height: 21rem; max-height: 68vh; perspective: 1300px; }
+.reel-list { position: absolute; inset: 19% 15% 3.6rem 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease); }
+.reel-s { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: var(--bg-2); box-shadow: 0 26px 60px rgba(0, 0, 0, .5); transform-origin: 100% 0;
+  transition: transform .95s var(--ease), opacity .6s ease, filter .95s ease; }
+.reel-s a { display: block; height: 100%; color: var(--text); text-decoration: none; }
+.reel-s img { width: 100%; height: 100%; object-fit: cover; }
+.reel-s[data-pos="0"] { transform: translate3d(0, 0, 40px); }
+.reel-s[data-pos="1"] { transform: translate3d(9%, -12%, -50px); filter: brightness(.72) saturate(.85); }
+.reel-s[data-pos="2"] { transform: translate3d(18%, -24%, -110px); filter: brightness(.48) saturate(.7); }
+.reel-s[data-pos="3"] { transform: translate3d(25%, -33%, -170px); opacity: 0; filter: brightness(.3); }
+.reel-s[data-pos="out"] { transform: translate3d(-18%, 8%, 160px) rotate(-6deg); opacity: 0; }
+.reel-s:not([data-pos="0"]) a { pointer-events: none; }
+.reel-s.jump { transition: none; }
+.reel-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.2rem 1rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .9rem; align-items: end;
+  background: linear-gradient(to top, rgba(13, 17, 23, .94) 38%, transparent); opacity: 0; transition: opacity .5s ease; }
+.reel-s[data-pos="0"] .reel-cap { opacity: 1; transition-delay: .35s; }
+.reel-cap b { grid-row: span 2; font-family: var(--head); font-size: 2.4rem; line-height: .9; color: var(--accent); }
+.reel-t { font-family: var(--head); font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.4rem); line-height: 1.15; }
+.reel-c { color: var(--muted); font-size: .9rem; }
+.reel-s a:hover .reel-t { color: var(--accent); }
+.reel .hud { inset: calc(19% - .7rem) calc(15% - .7rem) calc(3.6rem - .7rem) -.7rem; transform: none; }
+.reel-nav { position: absolute; left: 0; right: 15%; bottom: 0; height: 2.75rem; margin: 0; display: none; align-items: center; gap: .6rem; }
+html.js .reel-nav { display: flex; }
+.reel-b { width: 2.75rem; height: 2.75rem; flex: none; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--text); font: 700 1.1rem/1 var(--head); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.reel-b:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.reel-n { font-family: var(--head); letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4.6rem; text-align: center; }
+.reel-n b { color: var(--text); }
+.reel-bar { flex: 1; height: 2px; background: var(--line); overflow: hidden; }
+.reel-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 860px) {
+  .reel { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 13; }
+  .reel-list { inset: 13% 10% 3.4rem 0; }
+  .reel .hud { inset: calc(13% - .4rem) calc(10% - .4rem) calc(3.4rem - .4rem) -.4rem; }
+  .reel-nav { right: 10%; }
+  .reel-cap { padding: 2.5rem .9rem .8rem; }
+  .reel-cap b { font-size: 1.9rem; }
+}
+
+/* numbered section heads on the home page */
+.home main { counter-reset: sec; }
+.home :is(main > section > h2, .sec-head > h2, .about-text > h2, .contacts-text > h2) { counter-increment: sec; }
+.home :is(main > section > h2, .sec-head > h2, .about-text > h2, .contacts-text > h2)::before { content: counter(sec, decimal-leading-zero); display: block; margin-bottom: .8rem; padding-left: 3.4rem;
+  font-size: .95rem; line-height: 1; letter-spacing: .22em; color: var(--accent); background: linear-gradient(var(--accent), var(--accent)) 0 50% / 2.6rem 1px no-repeat; }
+
+/* more projects: the arrow arrives with the pointer */
+.m-what a::after { content: "\2192"; display: inline-block; margin-left: .5em; opacity: 0; translate: -.5em 0; transition: opacity .25s, translate .3s var(--ease); }
+.more-list li:hover .m-what a::after, .m-what a:focus-visible::after { opacity: 1; translate: 0 0; }
+
+/* service icons */
+.s-list li { padding-top: 1.3rem; }
+.s-ico { display: block; flex: none; width: 3rem; height: 3rem; margin-bottom: .9rem; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.s-ico > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.s-ico ~ .s-num { position: absolute; right: 1.3rem; top: 1.3rem; font-size: 1.05rem; }
+.s-list li:hover .s-ico ~ .s-num { translate: -.3rem 0; }
+
+/* the badge that follows the cursor over a picture */
+.cur { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; }
+.cur span { display: grid; place-items: center; width: 5.6rem; height: 5.6rem; margin: -2.8rem 0 0 -2.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+  font: 700 .82rem/1 var(--head); letter-spacing: .1em; text-transform: uppercase; scale: 0; opacity: 0; transition: scale .3s var(--ease), opacity .2s; }
+.cur.on span { scale: 1; opacity: 1; }
+@media (hover: hover) and (pointer: fine) { html.js .w { cursor: pointer; } }
+
+/* the wordmark that closes every page */
+.mega { overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem) var(--pad) 0; text-align: center; -webkit-user-select: none; user-select: none; }
+.mega span { position: relative; display: inline-block; font-family: var(--head); font-weight: 700; font-size: clamp(3.2rem, 17.4vw, 19rem); line-height: .82; white-space: nowrap; color: var(--bg-3); margin-bottom: -.06em; }
+.mega i { font-style: normal; }
+@supports (-webkit-text-stroke: 1px #000) and (paint-order: stroke fill) { .mega span { color: var(--bg); -webkit-text-stroke: 1.5px rgba(79, 198, 227, .55); paint-order: stroke fill; } }
+.mega span::after { content: "VRLAB.DEV"; position: absolute; left: 0; top: 0; color: var(--accent); -webkit-text-stroke: 0; clip-path: inset(100% 0 0 0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* accent words: two offset copies flash for a moment; only transform and opacity move */
+  .gl::before, .gl::after { content: attr(data-t); position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+  .gl::before { color: #ff5a7a; clip-path: inset(6% 0 54% 0); animation: gl-a 5.5s steps(1) 2.4s infinite; }
+  .gl::after { color: #fff; clip-path: inset(56% 0 8% 0); animation: gl-b 5.5s steps(1) 2.4s infinite; }
+  .gl[data-t="AR"]::before, .gl[data-t="AR"]::after { animation-delay: 3s; }
+  @keyframes gl-a { 0% { opacity: .9; transform: translate(-.08em, .02em); } 2.5% { opacity: .9; transform: translate(.07em, -.02em); } 5% { opacity: .9; transform: translate(-.04em, 0); } 7.5%, 100% { opacity: 0; transform: none; } }
+  @keyframes gl-b { 0% { opacity: .85; transform: translate(.08em, -.02em); } 2.5% { opacity: .85; transform: translate(-.06em, .02em); } 5% { opacity: .85; transform: translate(.04em, 0); } 7.5%, 100% { opacity: 0; transform: none; } }
+
+  /* the screens fly in one after another, then the bar under them counts down to the next */
+  .reel-s { animation: reel-in 1s var(--ease) backwards; }
+  .reel-s:nth-child(1) { animation-delay: .5s; } .reel-s:nth-child(2) { animation-delay: .32s; } .reel-s:nth-child(3) { animation-delay: .16s; }
+  @keyframes reel-in { from { opacity: 0; transform: translate3d(34%, -10%, -420px) rotateY(-38deg); } }
+  /* once the screens are in, the entrance is taken off: while it stays attached the browser runs every turn of the stack on the main thread */
+  .reel.set .reel-s { animation: none; }
+  .reel .hud i { animation: hud-in .6s var(--ease) 1.3s both; }
+  .reel-nav { animation: fade-up .7s var(--ease) 1.2s both; }
+  .reel.run .reel-bar i { animation: reel-bar 5s linear both; }
+  @keyframes reel-bar { to { transform: scaleX(1); } }
+
+  /* icons draw themselves when their card arrives, and again under the pointer */
+  html.js .s-list > li .s-ico > * { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) calc(var(--d, 0s) + .45s); }
+  html.js .s-list > li.in .s-ico > * { stroke-dashoffset: 0; }
+  .s-list > li.done:hover .s-ico > * { animation: draw 1s var(--ease) both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+
+  .mega span::after { transition: clip-path .9s var(--ease); }
+  .mega:hover span::after { clip-path: inset(0); }
+  @supports (animation-timeline: view()) {
+    .mega span::after { animation: mega linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    @keyframes mega { to { clip-path: inset(0); } }
+    /* section numbers draw their line as the heading scrolls in */
+    .home :is(main > section > h2, .sec-head > h2, .about-text > h2, .contacts-text > h2)::before { animation: sec-line linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes sec-line { from { background-size: 0 1px; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-list, .reel-s { transition: none; }
+  .hero-glow, .cur { display: none; }
+  .mega span::after { clip-path: inset(0); }
+}

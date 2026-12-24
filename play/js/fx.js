@@ -5,8 +5,74 @@
   'use strict';
   var d = document, root = d.documentElement;
   window.__motion = 1;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var $ = function (s, el) { return Array.prototype.slice.call((el || d).querySelectorAll(s)); };
+
+  // ---- the calculator in the price block: players and time in, a ticket with the sum out.
+  // Prices are the rows of the price list; a pass is named only when it covers exactly these hours.
+  (function () {
+    var box = d.getElementById('calc');
+    if (!box) return;
+    var PRICE = { 30: 800, 60: 1500, 90: 2200, 120: 3000 };
+    var NAME = { 30: '30 минут', 60: '1 час', 90: '1,5 часа', 120: '2 часа' };
+    var PASS = { 8: 10400, 12: 15000, 16: 19700 };   // group passes: hours on all systems together -> price
+    var id = function (x) { return d.getElementById(x); };
+    var out = id('calc-n'), what = id('calc-what'), each = id('calc-each'), tip = id('calc-tip'), sum = id('calc-sum'), go = id('calc-go');
+    var ticket = box.querySelector('.calc-ticket'), btns = $('.stepper button', box), n = 2;
+    var rub = function (v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; };
+    var word = function (k) { return k === 1 ? 'игрок' : k < 5 ? 'игрока' : 'игроков'; };
+    var draw = function (first) {
+      var min = +box.querySelector('input[name="calc-min"]:checked').value, total = PRICE[min] * n, hours = n * min / 60, t = '';
+      out.textContent = n;
+      what.textContent = n + ' ' + word(n) + ', ' + NAME[min];
+      each.textContent = 'по ' + rub(PRICE[min]) + ' с человека';
+      each.hidden = n === 1;
+      if (n === 2 && min === 120) t = 'С абонементом «2+2» выйдет ' + rub(4800) + '.';
+      else if (PASS[hours] && PASS[hours] < total) t = 'С групповым абонементом на ' + hours + ' часов выйдет ' + rub(PASS[hours]) + '.';
+      tip.textContent = t;
+      tip.hidden = !t;
+      sum.textContent = rub(total);
+      go.href = 'book.html?players=' + n + '&min=' + min;
+      btns[0].disabled = n <= 1;
+      btns[1].disabled = n >= 8;
+      if (!first) { ticket.classList.remove('print'); void ticket.offsetWidth; ticket.classList.add('print'); }
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { n = Math.max(1, Math.min(8, n + (+b.dataset.step))); draw(); }); });
+    box.addEventListener('change', function () { draw(); });
+    box.hidden = false;
+    draw(true);
+  })();
+
+  // ---- the mascot: it hops when poked; the eyes follow the pointer and blink
+  var mascots = $('.mascot');
+  mascots.forEach(function (m) {
+    m.addEventListener('click', function () { m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); });
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  if (mascots.length) {
+    var look = function (x, y) {
+      mascots.forEach(function (m) {
+        var r = m.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) return;
+        var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .6), k = Math.sqrt(dx * dx + dy * dy) || 1, f = Math.min(1, k / 160);
+        m.style.setProperty('--ex', (dx / k * 5.5 * f).toFixed(1) + 'px');
+        m.style.setProperty('--ey', (dy / k * 4.5 * f).toFixed(1) + 'px');
+      });
+    };
+    var mr = 0, mx = 0, my = 0, touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!touch) d.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!mr) mr = requestAnimationFrame(function () { mr = 0; look(mx, my); });
+    }, { passive: true });
+    setInterval(function () {
+      if (d.hidden) return;
+      mascots.forEach(function (m) { m.classList.add('blink'); });
+      setTimeout(function () { mascots.forEach(function (m) { m.classList.remove('blink'); }); }, 140);
+      // on a phone nothing points, so now and then the eyes look somewhere else
+      if (touch) look(Math.random() * innerWidth, Math.random() * innerHeight);
+    }, 3700);
+  }
 
   // children of these lists appear one after another
   $('.tickets, .games, .gallery, .faq, .contact-list, .ranks').forEach(function (list) {
@@ -62,7 +128,7 @@
   }
 
   // ---- reveals: the stylesheet hides these under html.js, .in shows them
-  var WATCH = '.sec-head, .note, .sec .more, .panel, .split > .prose, .find > .prose, .price-sec > h2, .define, .g-facts > div, .aside > *, .step, .g-cols .prose > h2, .g-cols .prose > p, .tickets, .games, .gallery, .split, .faq, .contact-list, .map';
+  var WATCH = '.sec-head, .note, .sec .more, .panel, .calc-box, .outro, .split > .prose, .find > .prose, .price-sec > h2, .define, .g-facts > div, .aside > *, .step, .g-cols .prose > h2, .g-cols .prose > p, .tickets, .games, .gallery, .split, .faq, .contact-list, .map';
   var items = $(WATCH);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -83,7 +149,7 @@
     var loops = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
     });
-    $('.hero, .tape').forEach(function (el) { loops.observe(el); });
+    $('.hero, .tape, .panel-yellow, .outro').forEach(function (el) { loops.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in', 'fin'); });
   }

@@ -34,6 +34,8 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-photo">
+        <span class="mascot" aria-hidden="true"><svg viewBox="0 0 120 96" width="120" height="96"><path d="M20 52Q60 -6 100 52" fill="none" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/><rect x="10" y="30" width="100" height="60" rx="22" fill="#1b1a17"/><rect x="17" y="37" width="86" height="46" rx="16" fill="#2f2c26"/><rect x="52" y="25" width="16" height="8" rx="4" fill="#ffd23c"/><g class="m-eye"><circle cx="42" cy="59" r="13" fill="#fff"/><circle class="m-pupil" cx="42" cy="59" r="6" fill="#1b1a17"/></g><g class="m-eye"><circle cx="78" cy="59" r="13" fill="#fff"/><circle class="m-pupil" cx="78" cy="59" r="6" fill="#1b1a17"/></g></svg></span>
+        <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i>
         <div class="hero-pic"><picture><source type="image/webp" srcset="../img/club-entrance-480.webp 480w, ../img/club-entrance-800.webp 800w, ../img/club-entrance.webp 1200w" sizes="(max-width: 899px) 100vw, 50vw"><img decoding="async" fetchpriority="high" src="../img/club-entrance.jpg" width="1200" height="900" alt="Вход в клуб на Светланской, 127а: витрина с логотипом VR LAB DV, рядом табличка с часами работы"></picture></div>
         <span class="tag">Светланская, 127а</span>
         <span class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="59" fill="#b8321c"/><circle cx="60" cy="60" r="29" fill="#1b1a17"/><text><textPath href="#ring" textLength="262">с 6 лет • до 8 игроков • Quest 3 •</textPath></text><text class="s-mid" x="60" y="71" text-anchor="middle">VR</text></svg></span>
@@ -71,12 +73,38 @@
         <li class="ticket"><span class="t-name">1 час</span><span class="stub t-price">1&nbsp;500&nbsp;₽</span></li>
         <li class="ticket"><span class="t-name">1,5 часа</span><span class="stub t-price">2&nbsp;200&nbsp;₽</span></li>
       </ul>
+      <div class="calc-box" id="calc" data-calc hidden>
+        <div class="calc-form">
+          <h3>Посчитать на компанию</h3>
+          <div class="calc-row">
+            <span class="calc-l" id="calc-pl">Сколько человек играет</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Меньше игроков">−</button>
+              <output id="calc-n" aria-labelledby="calc-pl">2</output>
+              <button type="button" data-step="1" aria-label="Больше игроков">+</button>
+            </div>
+          </div>
+          <fieldset class="calc-row">
+            <legend class="calc-l">Сколько времени</legend>
+            <div class="chips wide">
+              <label class="chip"><input type="radio" name="calc-min" value="30"><span class="chip-in"><b>30 минут</b></span></label>
+              <label class="chip"><input type="radio" name="calc-min" value="60" checked><span class="chip-in"><b>1 час</b></span></label>
+              <label class="chip"><input type="radio" name="calc-min" value="90"><span class="chip-in"><b>1,5 часа</b></span></label>
+              <label class="chip"><input type="radio" name="calc-min" value="120"><span class="chip-in"><b>2 часа</b></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="ticket calc-ticket" aria-live="polite">
+          <span><span class="t-name" id="calc-what">2 игрока, 1 час</span><span class="t-sub" id="calc-each">по 1&nbsp;500&nbsp;₽ с человека</span><span class="t-sub calc-tip" id="calc-tip" hidden></span></span>
+          <span class="stub"><span class="t-price" id="calc-sum">3&nbsp;000&nbsp;₽</span><a class="btn btn-red btn-small" id="calc-go" href="book.html?players=2&amp;min=60">Забронировать</a></span>
+        </div>
+      </div>
       <p class="note">Платите только за то время, что сыграли. Если ходите часто, возьмите абонемент: на личном абонементе на 20 часов час выходит в 1&nbsp;000&nbsp;₽.</p>
       <p><a class="more" href="prices.html">Все цены, абонементы и сертификаты</a></p>
     </div>
   </section>
 
-  <section class="sec" id="games" aria-labelledby="games-title" style="padding-top:0">
+  <section class="sec band band-ink" id="games" aria-labelledby="games-title">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="games-title"><span class="hl">Во что поиграть</span></h2>
@@ -134,9 +162,10 @@
     </div>
   </section>
 
-  <section class="sec" id="groups" aria-labelledby="groups-title" style="padding-top:0">
+  <section class="sec" id="groups" aria-labelledby="groups-title">
     <div class="wrap">
       <div class="panel panel-yellow split" data-confetti>
+        <span class="balloons" aria-hidden="true"><i class="bl"><svg viewBox="0 0 48 110" width="48" height="110"><path d="M24 60C20 76 29 90 23 108" fill="none" stroke="#1b1a17" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="21" ry="26" fill="#b8321c" stroke="#1b1a17" stroke-width="2"/><path d="M20 57l4-4 4 4z" fill="#b8321c" stroke="#1b1a17" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="19" rx="4" ry="7" fill="#fff" opacity=".45"/></svg></i><i class="bl"><svg viewBox="0 0 48 110" width="48" height="110"><path d="M24 60C20 76 29 90 23 108" fill="none" stroke="#1b1a17" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="21" ry="26" fill="#fff" stroke="#1b1a17" stroke-width="2"/><path d="M20 57l4-4 4 4z" fill="#fff" stroke="#1b1a17" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="19" rx="4" ry="7" fill="#ffd23c" opacity=".45"/></svg></i><i class="bl"><svg viewBox="0 0 48 110" width="48" height="110"><path d="M24 60C20 76 29 90 23 108" fill="none" stroke="#1b1a17" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="21" ry="26" fill="#1b1a17" stroke="#1b1a17" stroke-width="2"/><path d="M20 57l4-4 4 4z" fill="#1b1a17" stroke="#1b1a17" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="19" rx="4" ry="7" fill="#fff" opacity=".45"/></svg></i></span>
         <div class="prose">
           <h2 id="groups-title"><span class="hl">День рождения или компания</span></h2>
           <p>До восьми человек играют одновременно, каждый в своём шлеме. Если гостей больше, играют по очереди: остальные сидят на диванах и смотрят игру на мониторе. Детям можно с 6&nbsp;лет, лаборанты помогут надеть шлем и разобраться с управлением.</p>
@@ -193,7 +222,7 @@
     </div>
   </section>
 
-  <section class="sec" id="studio-games" aria-labelledby="sg-title" style="padding-top:0">
+  <section class="sec band band-red" id="studio-games" aria-labelledby="sg-title">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="sg-title"><span class="hl">Про наш клуб сделали игру</span></h2>
@@ -209,7 +238,7 @@
     </div>
   </section>
 
-  <section class="sec" id="find" aria-labelledby="find-title" style="padding-top:0">
+  <section class="sec" id="find" aria-labelledby="find-title">
     <div class="wrap find">
       <div class="prose">
         <h2 id="find-title"><span class="hl">Как нас найти</span></h2>
@@ -237,6 +266,18 @@
           <li>Не пейте алкоголь перед игрой: в шлеме укачивает. Нетрезвых гостей администратор вправе не пустить.</li>
           <li>Для электромобиля у клуба есть зарядка.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro" aria-labelledby="outro-title">
+    <span class="mascot mascot-b" aria-hidden="true"><svg viewBox="0 0 120 96" width="120" height="96"><path d="M20 52Q60 -6 100 52" fill="none" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/><rect x="10" y="30" width="100" height="60" rx="22" fill="#1b1a17"/><rect x="17" y="37" width="86" height="46" rx="16" fill="#2f2c26"/><rect x="52" y="25" width="16" height="8" rx="4" fill="#ffd23c"/><g class="m-eye"><circle cx="42" cy="59" r="13" fill="#fff"/><circle class="m-pupil" cx="42" cy="59" r="6" fill="#1b1a17"/></g><g class="m-eye"><circle cx="78" cy="59" r="13" fill="#fff"/><circle class="m-pupil" cx="78" cy="59" r="6" fill="#1b1a17"/></g></svg></span>
+    <div class="wrap">
+      <h2 id="outro-title" class="outro-h rise"><span class="wd"><span style="--i:0">До</span></span> <span class="wd"><span style="--i:1">встречи</span></span> <span class="wd"><span style="--i:2">в&nbsp;<em>VR</em></span></span></h2>
+      <p class="lead">Светланская, 127а. Каждый день с 11:00.</p>
+      <div class="cta-row">
+        <a class="btn btn-red" href="book.html">Выбрать время</a>
+        <a class="btn btn-line" href="tel:+79502944441">+7 950 294-44-41</a>
       </div>
     </div>
   </section>

@@ -436,3 +436,129 @@ a.ticket { color: var(--ink); text-decoration: none; }
   .btn, .ticket, .game, .facts li { translate: none; transition: none; }
   .game { transform: none; }
 }
+
+/* ---- round two (25 Dec 2026) ----
+   A mascot, a price calculator that prints a ticket, colour bands with a perforated edge, balloons,
+   sparks and a closing block. Same rules as the motion layer above. */
+
+/* mascot: a headset with eyes that peeks from behind a block; the script moves the pupils and blinks */
+.mascot { position: absolute; z-index: 0; left: 9%; bottom: 100%; width: clamp(4.6rem, 13vw, 7.4rem); margin-bottom: -1.15rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.m-pupil { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .18s ease-out; }
+.m-eye { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .09s ease-in; }
+.mascot.blink .m-eye { transform: scaleY(.08); }
+.hero-pic { z-index: 1; }
+
+/* sparks: four-point stars cut with clip-path */
+.spark { position: absolute; z-index: 2; width: 1.6rem; aspect-ratio: 1; background: var(--red); pointer-events: none; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.spark.s1 { left: -1.3rem; top: 28%; }
+.spark.s2 { right: 9%; bottom: -1.9rem; width: 2.2rem; background: var(--ink); }
+.spark.s3 { left: 30%; bottom: -1.2rem; width: 1rem; }
+
+/* calculator */
+.calc-box { position: relative; margin-top: 1.25rem; display: grid; gap: 1.25rem; background: var(--yellow); border-radius: calc(var(--r) + 6px); padding: clamp(1rem, 3.5vw, 1.75rem); }
+@media (min-width: 860px) { .calc-box { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2.25rem; padding-right: 2.25rem; } }
+.calc-form { display: grid; gap: .9rem; min-width: 0; }
+.calc-form h3 { font-size: 1.4rem; }
+.calc-row { border: 0; margin: 0; padding: 0; display: grid; gap: .4rem; min-width: 0; }
+.calc-l { font-weight: 700; padding: 0; }
+.calc-box .stepper output { width: 4.5rem; height: 52px; display: grid; place-items: center; font: 800 1.5rem var(--sans); border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-variant-numeric: tabular-nums; }
+.calc-box .stepper button, .calc-box .chip-in { background: #fff; border-color: var(--ink); }
+.calc-box .chip input:checked + .chip-in { background: var(--ink); }
+.calc-box .chips.wide { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .calc-box .chips.wide { grid-template-columns: repeat(4, 1fr); } }
+.calc-ticket { rotate: 1.5deg; box-shadow: 6px 8px 0 var(--ink); border: 2px solid var(--ink); }
+.calc-ticket > span:first-child { gap: .15rem; }
+.calc-ticket .t-name { font-size: 1.2rem; }
+.calc-ticket .stub { gap: .55rem; justify-items: end; min-width: 9.5rem; border-left-color: var(--ink); }
+.calc-ticket .stub::before, .calc-ticket .stub::after { background: var(--yellow); border-color: var(--ink); border-width: 2px; left: -12px; }
+.calc-ticket .stub::before { top: -2px; } .calc-ticket .stub::after { bottom: -2px; }
+.calc-ticket .t-price { font-size: clamp(1.7rem, 5.4vw, 2.3rem); line-height: 1; }
+.calc-ticket:hover, .calc-ticket:hover .stub, .calc-ticket:active .stub { translate: none; transform: none; background: none; border-radius: 0; }
+.calc-ticket:hover { box-shadow: 6px 8px 0 var(--ink); background: var(--card); }
+.calc-tip { color: var(--red-dark); font-weight: 700; margin-top: .25rem; }
+@media (max-width: 480px) { .calc-ticket { grid-template-columns: 1fr; } .calc-ticket .stub { border-left: 0; border-top: 2px dashed var(--ink); justify-items: start; grid-auto-flow: column; justify-content: space-between; align-items: center; } .calc-ticket .stub::before, .calc-ticket .stub::after { display: none; } }
+
+/* colour bands: full width, a row of punched holes along both edges */
+.band { position: relative; margin: clamp(1rem, 3vw, 2rem) 0; padding: clamp(3.2rem, 9vw, 5.5rem) 0; }
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: 13px; pointer-events: none; background: radial-gradient(circle at 13px 0, var(--paper) 7.5px, transparent 8px) 0 0 / 26px 13px repeat-x; }
+.band::before { top: -1px; }
+.band::after { bottom: -1px; transform: scaleY(-1); }
+.band-ink { background: var(--ink) radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 20px 20px; color: #fff; }
+.band-ink .muted { color: #cfc8bb; }
+.band-ink .hl { background-image: linear-gradient(var(--red), var(--red)); }
+.band-ink .game { color: var(--ink); border-color: transparent; }
+.band-ink .more { color: var(--ink); background-color: var(--yellow); background-image: none; padding: .1em .6em; border-radius: 999px; transition: translate .25s var(--pop); }
+.band-ink .more:hover { translate: .3rem 0; }
+.band-red { background: var(--red); color: #fff; }
+.band-red .muted { color: #ffe6de; }
+.band-red .hl { background-image: linear-gradient(var(--ink), var(--ink)); }
+.band-red .ticket { border-color: transparent; }
+.band-red .ticket .stub::before, .band-red .ticket .stub::after { background: var(--red); border-color: transparent; }
+.band-red .more { color: var(--ink); background-color: #fff; background-image: none; padding: .1em .6em; border-radius: 999px; transition: translate .25s var(--pop); }
+.band-red .more:hover { translate: .3rem 0; }
+@media (hover: hover) { .band-red .ticket:hover { box-shadow: 0 10px 0 -4px var(--ink), 0 12px 24px rgba(27, 26, 23, .2); } }
+
+/* balloons over the birthday block */
+.balloons { position: absolute; z-index: 2; right: clamp(.5rem, 5%, 3rem); bottom: 100%; margin-bottom: -3.6rem; display: flex; pointer-events: none; }
+.bl { display: block; width: clamp(2.2rem, 5.5vw, 3.2rem); transform-origin: 50% 100%; }
+.bl svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bl:nth-child(2) { margin: -1.1rem -.5rem 0; }
+.bl:nth-child(3) { margin-top: .3rem; }
+
+/* closing block */
+.outro { position: relative; background: var(--yellow); margin-top: clamp(2.5rem, 7vw, 4.5rem); padding: clamp(2.5rem, 8vw, 5rem) 0 clamp(2.5rem, 7vw, 4.5rem); border-top: 2px solid var(--ink); }
+.outro-h { font-size: clamp(2.7rem, 12vw, 10rem); line-height: .92; font-weight: 900; letter-spacing: -.035em; text-transform: uppercase; }
+.outro-h em { font-style: normal; color: var(--red); }
+.outro .lead { margin-top: 1.1rem; font-weight: 700; }
+.outro .cta-row { margin-top: 1.3rem; max-width: 34rem; }
+.outro .btn-line { background: var(--yellow); }
+.outro .mascot { left: auto; right: 9%; margin-bottom: -1.1rem; }
+.outro > .wrap { position: relative; z-index: 2; }
+.outro::before { content: ""; position: absolute; inset: 0; background: var(--yellow); z-index: 1; }
+@media (max-width: 899px) { .hero { padding-top: 2.6rem; } }
+.outro + .foot, main:has(.outro) + .foot { border-top: 0; background: var(--yellow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { animation: mascot-up .9s var(--pop) 1.5s both; }
+  .mascot svg { animation: mascot-bob 3.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes mascot-up { from { transform: translateY(85%); } }
+  @keyframes mascot-bob { from { transform: translateY(3px) rotate(-3deg); } to { transform: translateY(-5px) rotate(3deg); } }
+  .mascot.hop { animation: mascot-hop .6s var(--pop); }
+  @keyframes mascot-hop { 40% { transform: translateY(-42%) rotate(8deg); } }
+  .is-off .mascot svg, .is-off .spark, .is-off .bl { animation-play-state: paused; }
+  html.js .outro .mascot { animation: none; transform: translateY(85%); transition: transform .9s var(--pop) .5s; }
+  html.js .outro.in .mascot { transform: none; }
+  html.js .outro.in .mascot.hop { animation: mascot-hop .6s var(--pop); }
+
+  .spark { animation: twinkle 2.6s ease-in-out infinite alternate; }
+  .spark.s2 { animation-duration: 3.4s; animation-delay: .6s; }
+  .spark.s3 { animation-duration: 2s; animation-delay: 1.1s; }
+  @keyframes twinkle { from { transform: scale(.35) rotate(-40deg); opacity: .5; } to { transform: scale(1.1) rotate(25deg); opacity: 1; } }
+
+  .calc-ticket.print { animation: print .5s var(--pop); }
+  @keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(-16%); } to { clip-path: inset(-20%); } }
+  html.js .calc-box { opacity: 0; translate: 0 30px; scale: .97; transition: opacity .7s var(--ease), translate .8s var(--pop), scale .8s var(--pop); }
+  html.js .calc-box.in { opacity: 1; translate: 0 0; scale: 1; }
+
+  .bl { animation: bl-sway 3s ease-in-out infinite alternate; }
+  .bl:nth-child(2) { animation-duration: 3.8s; animation-delay: -.8s; }
+  .bl:nth-child(3) { animation-duration: 2.6s; animation-delay: -1.4s; }
+  @keyframes bl-sway { from { transform: rotate(-5deg) translateY(2px); } to { transform: rotate(6deg) translateY(-4px); } }
+  html.js .balloons { opacity: 0; translate: 0 5rem; transition: opacity .5s ease .4s, translate 1.2s var(--pop) .4s; }
+  html.js .in > .balloons { opacity: 1; translate: 0 0; }
+
+  /* the closing words wait for the scroll */
+  html.js .outro .rise .wd > span { animation: none; transform: translateY(115%) rotate(6deg); transition: transform .9s var(--ease) calc(var(--i) * 110ms + 100ms); }
+  html.js .outro.in .rise .wd > span { transform: none; }
+  html.js .outro :is(.lead, .cta-row) { opacity: 0; translate: 0 24px; transition: opacity .7s var(--ease) .55s, translate .7s var(--ease) .55s; }
+  html.js .outro.in :is(.lead, .cta-row) { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-pupil, .m-eye { transition: none; }
+}
+/* on a phone the games in the dark band are one row to swipe, not six cards in a column */
+@media (max-width: 699px) {
+  .band-ink .games { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) .7rem; scroll-padding: 0 var(--pad); scrollbar-width: thin; scrollbar-color: var(--yellow) transparent; perspective: none; }
+  .band-ink .game { flex: 0 0 min(80vw, 20rem); scroll-snap-align: start; }
+}

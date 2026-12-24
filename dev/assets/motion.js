@@ -5,9 +5,66 @@
   'use strict';
   var d = document, root = d.documentElement;
   window.__motion = 1;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, el) { return Array.prototype.slice.call((el || d).querySelectorAll(s)); };
+
+  // ---- the stack of screens in the hero: the front one leaves, the next comes forward.
+  // The arrows work for everyone; the stack turns by itself only when motion is welcome.
+  (function () {
+    var reel = d.querySelector('[data-reel]');
+    if (!reel) return;
+    var slides = $('.reel-s', reel), n = slides.length, front = 0, timer = 0, held = false, seen = true;
+    var num = reel.querySelector('.reel-n b');
+    var place = function (skip) {
+      slides.forEach(function (el, i) {
+        var pos = (i - front + n) % n;
+        if (el !== skip) el.dataset.pos = Math.min(pos, 3);
+        el.querySelector('a').tabIndex = pos ? -1 : 0;
+      });
+      if (num) num.textContent = ('0' + (front + 1)).slice(-2);
+    };
+    var park = function (el, pos) { el.classList.add('jump'); el.dataset.pos = pos; void el.offsetWidth; el.classList.remove('jump'); };
+    var go = function (dir) {
+      if (dir > 0) {
+        var out = slides[front];
+        out.dataset.pos = 'out';
+        front = (front + 1) % n;
+        place(out);
+        setTimeout(function () { if (out.dataset.pos === 'out') park(out, Math.min((slides.indexOf(out) - front + n) % n, 3)); }, 650);
+      } else {
+        front = (front - 1 + n) % n;
+        park(slides[front], 'out');
+        place();
+      }
+    };
+    var wait = function () {
+      clearTimeout(timer);
+      reel.classList.remove('run');
+      if (still || held || !seen || d.hidden) return;
+      void reel.offsetWidth;
+      reel.classList.add('run');
+      timer = setTimeout(function () { go(1); wait(); }, 5000);
+    };
+    $('.reel-b', reel).forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.dir); wait(); }); });
+    reel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; wait(); } });
+    reel.addEventListener('pointerleave', function () { held = false; wait(); });
+    reel.addEventListener('focusin', function () { held = true; wait(); });
+    reel.addEventListener('focusout', function () { held = false; wait(); });
+    var x0 = null;
+    reel.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    reel.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); wait(); }
+    }, { passive: true });
+    d.addEventListener('visibilitychange', wait);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; wait(); }).observe(reel);
+    place();
+    setTimeout(function () { reel.classList.add('set'); wait(); }, 1600);
+  })();
+
+  if (still) return;
 
   // ---- reveals: the stylesheet hides these under html.js, .in shows them
   var REVEAL = '.sec-head, main > section > h2, main > section > .sec-intro, .about-text > *, .recog > h2, .contacts-text, .legal, .more > h3, .sec-link, .st-all, .n-all, .g-more, .pf-nav, .case-links, .sub > h2, .next > h2, .case-plate, .w, .pf-card, .n-list > li, .tour-grid > li, .photo-grid > figure, .gallery > figure, .st-list > li, .more-list > li, .r-list > li, .contact-list > div, .case-meta > div, .g, .about-img, .recog-img, .svc-intro figure, .s-list > li, .p-sec, .contacts, .case-cta';
@@ -94,7 +151,7 @@
   // ---- the picture of the clicked project flies into its page (browsers with view transitions)
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/ourwork/"]');
-    var card = a && a.closest('.w, .pf-card, .n-list li');
+    var card = a && a.closest('.w, .pf-card, .n-list li, .reel-s');
     var pic = card && card.querySelector('img');
     if (!pic) return;
     var cover = d.querySelector('.case-cover img');
@@ -104,15 +161,43 @@
 
   if (!fine) return;
 
+  // ---- a project tile opens from anywhere on it, and a badge follows the cursor over pictures
+  d.addEventListener('click', function (e) {
+    var w = e.target.closest && e.target.closest('.w');
+    if (!w || e.target.closest('a')) return;
+    var a = w.querySelector('.w-link a');
+    if (a) a.click();
+  });
+  var badge = d.createElement('div');
+  badge.className = 'cur';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.innerHTML = '<span>' + (root.lang === 'ru' ? 'Смотреть' : 'View') + '</span>';
+  d.body.appendChild(badge);
+  var HOT = '.w-media, .pf-card img, .n-list img, .tour-grid img, .reel-s[data-pos="0"] img';
+  addEventListener('scroll', function () { badge.classList.remove('on'); }, { passive: true });
+
+  // ---- the light in the hero follows the pointer
+  var hero = d.querySelector('.hero'), glow = d.querySelector('.hero-glow'), gr = 0, gx = 0, gy = 0;
+  if (hero && glow) hero.addEventListener('pointermove', function (e) {
+    gx = e.clientX; gy = e.clientY;
+    if (gr) return;
+    gr = requestAnimationFrame(function () {
+      gr = 0;
+      var r = hero.getBoundingClientRect();
+      glow.style.setProperty('--mx', (gx - r.left).toFixed(0) + 'px');
+      glow.style.setProperty('--my', (gy - r.top).toFixed(0) + 'px');
+    });
+  }, { passive: true });
+
   // ---- pointer: tilt with a light spot, buttons that lean towards the cursor
-  var TILT = '.hero-img, .w, .pf-card a, .n-list a, .st-list li, .tour-grid a, .s-list li';
+  var TILT = '.reel, .w, .pf-card a, .n-list a, .st-list li, .tour-grid a, .s-list li';
   var cur = null, raf = 0, px = 0, py = 0;
   var apply = function () {
     raf = 0;
     if (!cur) return;
     var r = cur.getBoundingClientRect();
     var x = (px - r.left) / r.width, y = (py - r.top) / r.height;
-    var max = cur.matches('.hero-img') ? 7 : cur.matches('.s-list li') ? 0 : Math.min(6, 2200 / r.width);
+    var max = cur.matches('.reel') ? 9 : cur.matches('.s-list li') ? 0 : Math.min(6, 2200 / r.width);
     cur.style.setProperty('--ry', ((x - .5) * 2 * max).toFixed(2) + 'deg');
     cur.style.setProperty('--rx', ((.5 - y) * 2 * max).toFixed(2) + 'deg');
     cur.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
@@ -123,6 +208,9 @@
   d.addEventListener('pointermove', function (e) {
     var el = e.target.closest ? e.target.closest(TILT) : null;
     if (el !== cur) { if (cur) reset(cur); cur = el; }
+    var hot = e.target.closest ? e.target.closest(HOT) : null;
+    badge.classList.toggle('on', !!hot);
+    if (hot) badge.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
     var b = e.target.closest ? e.target.closest('.btn') : null;
     if (b) {
       var r = b.getBoundingClientRect();
